@@ -228,10 +228,9 @@ h3{font-size:clamp(26px,2.3vw,32px);line-height:1.12}
   .nav.open .links{display:flex}
   .links a{padding:15px 0;border-bottom:1px solid rgba(248,245,236,.16)}
   .links a[aria-current=page]{border-bottom-color:var(--gold)}
-  .hero{display:block;min-height:0;padding:0}
-  .hero-img{position:static;height:auto;aspect-ratio:4/3;object-position:82% 20%}
-  .hero::after{display:none}
-  .hero-in{padding:34px var(--gutter) 54px}
+  .hero{min-height:570px;padding:45px var(--gutter)}
+  .hero-img{object-position:90% 30%;opacity:.8}
+  .hero::after{background:linear-gradient(90deg,rgba(16,21,19,.92),rgba(16,21,19,.56))}
   .strip{flex-direction:column;gap:8px;font-size:11.5px}
   .contact-band{flex-direction:column;align-items:flex-start}
   .foot{flex-direction:column;align-items:flex-start}
