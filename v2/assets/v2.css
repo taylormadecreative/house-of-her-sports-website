@@ -1,0 +1,143 @@
+/* House of HER Sports V2, "The Walkout". Loaded after site.css. Every movement has one job, named beside it. */
+:root{--cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
+html,body{overflow-x:clip}
+
+/* 1. LIGHTS UP — job: the stadium lights come on for her, once per visit */
+.intro .lights .hero-img{animation:lightsUp 1.9s linear both}
+@keyframes lightsUp{
+  0%{filter:brightness(.03)} 14%{filter:brightness(.03)} 15%{filter:brightness(.34)} 21%{filter:brightness(.1)}
+  30%{filter:brightness(.1)} 31%{filter:brightness(.56)} 38%{filter:brightness(.3)}
+  48%{filter:brightness(.3)} 49%{filter:brightness(.82)} 56%{filter:brightness(.62)}
+  68%{filter:brightness(.62)} 69%,100%{filter:brightness(1)}
+}
+.intro .lights .hero-in>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.intro .lights .hero-in>*:nth-child(1){animation-delay:1.25s}
+.intro .lights .hero-in>*:nth-child(2){animation-delay:1.4s}
+.intro .lights .hero-in>*:nth-child(3){animation-delay:1.6s}
+.intro .lights .hero-in>*:nth-child(4){animation-delay:1.8s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* 2. JERSEY TO BLAZER — job: "from athlete to asset owner", done by the visitor's own scroll or drag */
+.wipe{background:var(--ink);color:var(--cream)}
+.wipe-pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(42vw,540px));gap:clamp(28px,6vw,96px);align-items:center;padding:clamp(60px,8vw,110px) var(--gutter)}
+.js .wipe{height:240vh}
+.js .wipe-pin{position:sticky;top:0;height:100vh;padding-top:0;padding-bottom:0}
+.wipe .eyebrow{color:var(--gold-soft)}
+.wipe-lines{margin-top:36px;counter-reset:none}
+.wipe-lines li{font:500 clamp(26px,3.1vw,46px)/1.16 var(--display);padding:8px 0;color:var(--cream)}
+.js .wipe-lines li{color:#5f665f;transition:color .3s}
+.js .wipe-lines li.on{color:var(--cream)}
+.js .wipe-lines li.on:last-child{color:var(--gold-soft)}
+.wipe-frame{position:relative;aspect-ratio:4/5;max-height:78vh;justify-self:end;width:100%;overflow:hidden;background:#050706;--p:50}
+.wipe-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wipe-frame .w-b{clip-path:inset(0 calc(100% - var(--p)*1%) 0 0)}
+.wipe-bar{position:absolute;top:0;bottom:0;left:calc(var(--p)*1%);width:2px;margin-left:-1px;background:var(--gold-soft)}
+.wipe-bar::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:2px solid var(--gold-soft);background:rgba(11,14,13,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12' viewBox='0 0 22 12'%3E%3Cpath d='M6 1L1 6l5 5M16 1l5 5-5 5' fill='none' stroke='%23e9cb73' stroke-width='2'/%3E%3C/svg%3E") center no-repeat}
+.wipe-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.wipe-range:focus-visible+*{outline:none}
+.wipe-frame:has(.wipe-range:focus-visible){outline:3px solid var(--gold);outline-offset:4px}
+
+/* 3. WHO ARE YOU — job: answer their own question and show where that visitor starts */
+.pick{background:var(--sage)}
+.pick-row{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 28px}
+.pick-btn{font:600 15px var(--body);letter-spacing:.02em;color:var(--text);background:transparent;border:1.5px solid #9aa596;border-radius:2px;padding:15px 26px;min-height:52px;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s}
+.pick-btn:hover{border-color:var(--teal)}
+.pick-btn[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--cream)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:40px}
+.tile{background:var(--cream);border-top:3px solid var(--gold-deep);padding:28px 26px 30px;text-decoration:none;display:block;transition:border-color .18s,transform .18s}
+.tile:hover{border-top-color:var(--teal)}
+.tile-n{font:600 34px/1 var(--cond);color:var(--gold-deep);display:block;margin-bottom:16px}
+.tile p{margin-top:12px;font-size:14.5px}
+.js .tile[hidden]{display:none}
+.js .tile.in{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.js .tile.in:nth-child(2){animation-delay:.07s}.js .tile.in:nth-child(3){animation-delay:.14s}
+
+/* 4. THE LOCKER ROOM — job: seven services, seven lockers; opening one is choosing one */
+.locker-row{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,.8vw,12px);margin:44px 0 12px}
+.locker{position:relative;aspect-ratio:1/2.5;padding:0;border:0;background:#050706;cursor:pointer;perspective:1100px;color:var(--cream);font:inherit;min-width:0}
+.locker-in{position:absolute;inset:0;background-size:cover;background-position:50% 18%}
+.locker-in::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px 12px #000}
+.locker-door{position:absolute;inset:0;transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.2,1);background:linear-gradient(100deg,#1d2422 0%,#141917 55%,#0f1312 100%);border:1px solid #2e3734;display:flex;flex-direction:column;align-items:center;padding:16% 8% 12%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.locker-door::before{content:"";width:56%;height:13%;background:repeating-linear-gradient(180deg,#070908 0 3px,transparent 3px 9px);opacity:.9}
+.locker-door::after{content:"";position:absolute;right:9%;top:50%;width:5px;height:13%;margin-top:-6%;background:#3b4542;border-radius:2px}
+.lk-num{font:600 clamp(30px,4.6vw,68px)/1 var(--cond);color:var(--gold-soft);margin-top:22%}
+.lk-name{font-size:clamp(9.5px,.82vw,12px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.35;margin-top:auto;text-align:center;color:#c9cdc6}
+.locker:hover .locker-door,.locker:focus-visible .locker-door{transform:rotateY(-14deg)}
+.locker.open{z-index:2}
+.locker.open .locker-door{transform:rotateY(-104deg)}
+.lockers.has-row .services-grid{display:block;margin-top:0}
+.lockers.has-row .svc{border:0}
+.lockers.has-row .svc summary{pointer-events:none;padding:34px 0 10px}
+.lockers.has-row .svc:not([open]){display:none}
+.lockers.has-row .svc-x{display:none}
+.lockers.has-row .svc-n{font:600 22px/1 var(--cond);color:var(--gold-soft)}
+.lockers.has-row .svc-body{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,5vw,72px);padding-left:calc(2.2em + 20px)}
+.lockers.has-row .svc-body>.svc-tag,.lockers.has-row .svc-body>.svc-tag+p,.lockers.has-row .svc-body>.svc-close,.lockers.has-row .svc-body>.mindset{grid-column:1}
+.lockers.has-row .svc-body>.svc-list{grid-column:2;grid-row:1/span 5;margin:0}
+.lockers.has-row .svc[open] .svc-body{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+
+/* 5. THE PATH — job: walk the eight steps in order; the picture and line change with the step */
+.path{background:var(--cream)}
+.path-pin{padding:clamp(60px,8vw,110px) var(--gutter)}
+.path-word,.path-line,.path-pics{display:none}
+.path-steps li{padding:14px 0;border-top:1px solid var(--line);font:500 26px/1.2 var(--display)}
+.path-steps small{display:block;font:400 15px/1.5 var(--body);color:var(--muted);margin-top:4px}
+.js .path{height:520vh}
+.js .path-pin{position:sticky;top:0;height:100vh;padding-top:0;padding-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(36vw,460px));grid-template-rows:1fr auto;column-gap:clamp(28px,6vw,96px);align-content:center}
+.js .path-head{align-self:center}
+.js .path-head h2{font-size:clamp(26px,2.4vw,34px);color:var(--muted)}
+.js .path-word{display:block;font:500 clamp(64px,11vw,168px)/.95 var(--display);margin:14px 0 18px;letter-spacing:-.01em}
+.js .path-line{display:block;font:italic 500 clamp(21px,2.1vw,30px)/1.25 var(--display);color:var(--gold-deep);min-height:2.5em;max-width:26ch}
+.js .path-pics{display:block;position:relative;align-self:center;aspect-ratio:4/5;max-height:62vh;width:100%;justify-self:end;background:var(--ink);overflow:hidden}
+.js .path-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0;transition:opacity .5s ease}
+.js .path-pics img.on{opacity:1}
+.js .path-steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,1fr);padding:0 0 clamp(28px,5vh,56px)}
+.js .path-steps li{position:relative;border:0;padding:26px 8px 0 0;font:600 clamp(11px,1vw,13.5px)/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#a7a698;transition:color .3s}
+.js .path-steps li::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)}
+.js .path-steps li::after{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--line);transition:background-color .3s}
+.js .path-steps li.lit{color:var(--text)}
+.js .path-steps li.lit::after{background:var(--gold-deep)}
+.js .path-steps li.done::before{background:var(--gold-deep)}
+.js .path-steps li.now{color:var(--gold-deep)}
+.js .path-steps small{display:none}
+.js .path-steps li:last-child::before{display:none}
+
+/* 6. OLD QUESTION, NEW QUESTION — job: the visitor turns the old question into the new one */
+.flips{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:48px}
+.flip{position:relative;min-height:168px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;perspective:1200px}
+.flip-in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.flip[aria-pressed=true] .flip-in{transform:rotateX(180deg)}
+.f-a,.f-b{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px 26px;border:1px solid #2c3431;transition:opacity 0s .22s}
+.f-a{background:#111615;color:#a9aea4}
+.f-b{background:var(--teal);color:var(--cream);transform:rotateX(180deg);border-color:var(--teal);opacity:0}
+.flip[aria-pressed=true] .f-a{opacity:0}
+.flip[aria-pressed=true] .f-b{opacity:1}
+.f-a small,.f-b small{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.f-b small{color:var(--gold-soft)}
+.f-a b,.f-b b{font:500 clamp(23px,2.3vw,32px)/1.15 var(--display)}
+.flip-hint{margin-top:18px;font-size:13px;color:#a9aea4}
+.has-flips .compare{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:900px){
+  .wipe-pin{grid-template-columns:1fr;gap:22px}
+  .js .wipe-pin{align-content:center}
+  .wipe-frame{max-height:48vh;aspect-ratio:auto;height:48vh;justify-self:stretch}
+  .wipe-lines{margin-top:18px}
+  .wipe-lines li{font-size:25px;padding:4px 0}
+  .tiles{grid-template-columns:1fr}
+  .lk-name{display:none}
+  .lk-num{margin-top:38%}
+  .locker{aspect-ratio:1/2.9}
+  .lockers.has-row .svc-body{display:block;padding-left:0}
+  .lockers.has-row .svc-body>.svc-list{margin:20px 0}
+  .lockers.has-row .svc-img{display:none}
+  .js .path-pin{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center;row-gap:18px}
+  .js .path-pics{max-height:34vh;aspect-ratio:auto;height:34vh;order:-1}
+  .js .path-word{font-size:clamp(54px,17vw,92px);margin:6px 0 10px}
+  .js .path-steps li{font-size:0;padding-top:20px}
+  .flips{grid-template-columns:1fr}
+  .flip{min-height:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  .intro .lights .hero-img,.intro .lights .hero-in>*,.js .tile.in,.lockers.has-row .svc[open] .svc-body{animation:none}
+}
